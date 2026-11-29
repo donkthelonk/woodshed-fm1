@@ -117,9 +117,9 @@ static uint32_t rp_get(uint32_t f)                     /* a field as the MENU st
 }
 static void rp_apply(void)                             /* the settings into click.c / seq.c (every frame: ui_input) */
 {
-    click_mode = (uint8_t)rp_get(RP_CLICK);
-    click_lvl = (uint8_t)rp_get(RP_LEVEL);
-    cin_bars = (uint8_t)rp_get(RP_COUNTIN);
+    click_mode = (uint8_t)(wsi.on ? 0u : rp_get(RP_CLICK));        /* (WOODSHED: its own count-in, no click: */
+    click_lvl = (uint8_t)rp_get(RP_LEVEL);                           /* its METRO groove is the drums') */
+    cin_bars = (uint8_t)(wsi.on ? wsi.cin : rp_get(RP_COUNTIN));
 }
 static void rp_put(uint32_t f, uint32_t v)
 {

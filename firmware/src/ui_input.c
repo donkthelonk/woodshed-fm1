@@ -415,6 +415,10 @@ static void ui_leds(void)
         led_pos_init();
         ready = 1;
     }
+    if (wsi.on) {                                       /* WOODSHED's own (woodshed.c) */
+        ws_leds();
+        return;
+    }
     if (!ui.layer || FAM_BTN[fam] != layer_btn())
         led_put(nl, panel.btn[FAM_BTN[fam]], 1);
     if ((k = arp_led()) != 2u && (!ui.layer || layer_btn() != B_ARP))
@@ -1545,6 +1549,7 @@ static void ui_notices(void)
     }
 }
 
+static uint8_t ws_booted;                               /* WS_BOOT: WOODSHED opened once at power-on */
 static void ui_input(void)
 {
     uint32_t pressed = fm1_input_edges(0), notes = fm1_input_note_edges(), now = fm1_ticks(), id, b, k;
@@ -1572,6 +1577,14 @@ static void ui_input(void)
     follow_poll();                                      /* (1.6, #242: SEQ's roll follows the play position) */
     if (scr_input(pressed, notes))                      /* MENU > SCREEN OFF: dark, or the wake gesture: swallowed */
         return;                                         /* (before the buttons' timers: no tap or hold after it) */
+    if (WS_BOOT && !ws_booted) {                        /* WOODSHED at power-on */
+        ws_booted = 1;
+        ws_enter();
+    }
+    if (wsi.on) {                                       /* WOODSHED owns the panel (woodshed.c) */
+        ws_input(pressed, notes);
+        return;
+    }
     if (mom.n && !mom_down()) {                         /* MOMENTARY: LFO let go (or the menu, a layer ..): back */
         mom_restore();
         ui_message("BACK");
@@ -1616,8 +1629,13 @@ static void ui_input(void)
         notes = 0;                                      /* (the keys are the layer's, not the grid's or a step's) */
         if (pressed & (1u << panel.btn[B_SAVE]))       /* no UNDO, no page */
             ui.save_t0 |= 2u;
-        if (pressed & (1u << panel.btn[B_HOME]))       /* no menu, no HOME */
+        if (pressed & (1u << panel.btn[B_HOME])) {     /* no menu, no HOME */
             ui.home_t0 |= 2u;
+            if (glo) {                                  /* GLO + HOME: WOODSHED (woodshed.c) */
+                ws_enter();
+                return;
+            }
+        }
         for (k = 0; k < 4u; k++)                        /* KNOB 1..4: the layer's (ui_layer.c layer_knob) */
             if ((ks[k] = panel_enc(EN_K1 + k)) != 0)
                 combo = 1;

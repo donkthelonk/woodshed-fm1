@@ -1371,6 +1371,8 @@ static int32_t click_beat_now(void)
     return clk_pos == CLK_START ? 0 : (int32_t)(clk_step >> 2);
 }
 
+#include "woodshed_isr.c"            /* WOODSHED: the drone, MIDI clock out (its UI: woodshed.c) */
+
 /* everything that happens between two rendered blocks */
 static void events_block(uint32_t n)
 {
@@ -1389,8 +1391,8 @@ static void events_block(uint32_t n)
             midi_clock_transport(0xFAu, fm1_ms);
         else if (cin_left)
             ;                                       /* counting in already (the UI's PLAY stops it: seq_counting) */
-        else if (cin_bars && (song.rec & ~step_record_mask) && !song.playing && !chain.armed)
-            cin_begin();                            /* recording from stop: the count-in first */
+        else if (cin_bars && ((song.rec & ~step_record_mask) || wsi.on) && !song.playing && !chain.armed)
+            cin_begin();                            /* recording from stop (or WOODSHED's PLAY): the count-in first */
         else
             seq_start();
         transport_req = 0;
@@ -1499,4 +1501,5 @@ static void events_block(uint32_t n)
     }
     if (song.playing)
         song.tick++;
+    ws_block(n);                                      /* WOODSHED (woodshed_isr.c) */
 }

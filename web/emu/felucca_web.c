@@ -28,6 +28,9 @@
 #define FELUCCA_OTA 0
 #define FELUCCA_UAC 0
 #define FELUCCA_UART 0
+#ifndef WS_BOOT
+#define WS_BOOT 1                        /* as src/felucca.c: WOODSHED at power-on */
+#endif
 #ifndef FELUCCA_VERSION
 #define FELUCCA_VERSION "WEB"
 #endif

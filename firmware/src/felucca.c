@@ -53,6 +53,9 @@
                                     * main.c turns 2ND CORE off), not a restart: as Felucca's own second core did */
 #define FM1_CRASH_CTX_N 1u         /* chip/fm1_irq.h: the registers of the last crash only (80 B of .noinit; four would
                                     * not fit beside the project slots) */
+#ifndef WS_BOOT
+#define WS_BOOT 1                /* WOODSHED (woodshed.c) opens at power-on; GLO + HOME opens it later, HOME held leaves */
+#endif
 #ifndef FELUCCA_VERSION
 #define FELUCCA_VERSION "v1.8.4" /* shown in the menu, the console and the editor; build.py --release X.Y */
 #endif

@@ -1393,6 +1393,8 @@ static void autosave_poll(void)
 {
 #if FELUCCA_FLASH
     uint32_t sig;
+    if (wsi.on)                                       /* WOODSHED: its tracks are no music to restore (the music */
+        return;                                       /* from before comes back when it closes: woodshed.c) */
     if (!flash_ok || fm1_ms - as.poll < AS_POLL_MS)
         return;
     as.poll = fm1_ms;
@@ -1450,3 +1452,7 @@ _Static_assert(sizeof(project_store_t) <= ST_PAYLOAD_MAX, "project does not fit 
 _Static_assert(sizeof(persist_t) <= ST_PAYLOAD_MAX, "settings do not fit one flash sector");
 #endif
 #endif /* PROJ_HOST */
+
+#if defined(PREF_LATCH) && defined(LED_PLAY_GREEN)   /* (with the whole UI: ui.c, ui_input.c; some tests build this file without it) */
+#include "woodshed.c"                    /* WOODSHED, the guitar practice mode (after the project code) */
+#endif

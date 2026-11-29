@@ -1621,6 +1621,11 @@ static void ui_draw(void)
     }
     if (!scr_frame())                                   /* MENU > SCREEN OFF: dark (or waking), nothing drawn */
         return;
+    if (wsi.on) {                                       /* WOODSHED's screen (woodshed.c) */
+        ws_draw();
+        scr_shown();
+        return;
+    }
     ui_draw_page(counting);
     scr_shown();
 }
