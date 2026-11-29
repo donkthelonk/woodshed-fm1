@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Builds the FM-1 firmware package on GitHub's Linux runners (the JieLi toolchain runs natively there: no Docker, no
+# Mac). Every push to main: the package is attached to the run as "woodshed-firmware". A tag vX.Y.Z: a GitHub release
+# with the package, the app and SHA256SUMS. Actions > Build firmware > Run workflow builds on demand.
+name: Build firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python packages (font and icon rasterising)
+        run: pip install Pillow fonttools
+
+      - name: JieLi toolchain (cached)
+        id: tc
+        uses: actions/cache@v4
+        with:
+          path: ~/.jieli
+          key: jieli-linux-toolchain-v1
+
+      - name: Download the JieLi toolchain
+        if: steps.tc.outputs.cache-hit != 'true'
+        run: tools/get_toolchain.sh
+
+      - name: JieLi AC79 SDK (three files of it go into the package)
+        run: |
+          git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+            https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git ~/fw-AC79_AIoT_SDK
+
+      - name: Build
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then
+            ./build.sh --release "${GITHUB_REF_NAME#v}"
+          else
+            ./build.sh
+          fi
+          ls -la build/*.fwsc
+
+      - name: Host simulator check (WOODSHED's scripted session)
+        run: |
+          mkdir -p build/host build/woodshed
+          gcc -O2 -w -Ibuild/gen -Ifirmware/src -Ifirmware/hal -Ifirmware/bsp/chip -Ifirmware/bsp/boards/fm1 \
+            -o build/host/woodshed_sim tests/woodshed_sim.c -lm
+          build/host/woodshed_sim build/woodshed
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: woodshed-firmware
+          path: |
+            build/*.fwsc
+            build/release-*/
+
+      - name: Release (tags)
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          files: |
+            build/release-*/*
