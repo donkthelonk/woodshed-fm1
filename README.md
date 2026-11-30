@@ -12,7 +12,8 @@ amp: it plays drums, backing chords and a drone for you to play over, and it has
 ## Features
 
 **Drums**
-- 11 grooves: Metronome, Rock, Halftime, Funk, Metal, Nu-metal, Disco, Reggae, Shuffle, 12/8, Ambient
+- 14 grooves: Metronome, Rock, Halftime, Funk, Metal, Nu-metal, Disco, Reggae, Shuffle, 12/8, Ambient, Punk,
+  Pop punk, D-beat
 - Fills every 2, 4 or 8 bars, or at the end of the progression, with a crash on the bar after
 - Adjustable swing, 6 drum kits and a light humanize
 - A white key picks a groove

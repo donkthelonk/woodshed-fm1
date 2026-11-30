@@ -18,7 +18,8 @@ practice. The whole Felucca synth is still there: hold **HOME** to get to it, an
 
 **ALGORITHM** also steps through the pages.
 
-- **Grooves:** METRO, ROCK, HALFTIME, FUNK, METAL, NUMETAL, DISCO, REGGAE (one drop), SHUFFLE, 12/8, AMBIENT.
+- **Grooves:** METRO, ROCK, HALFTIME, FUNK, METAL, NUMETAL, DISCO, REGGAE (one drop), SHUFFLE, 12/8, AMBIENT,
+  PUNK, POP PUNK, D-BEAT.
   Each groove has fills, a crash on the bar after a fill, and a light humanize.
 - **Progressions:** ROCK (i bVII bVI bVII), VAMP (one chord), DORIAN (i7 IV7), 12 BAR, MIN 12 (minor blues),
   POP (I V vi IV), SPANISH (i bVII bVI V), POWER (power chords), USER (up to 16 chords from the keys).

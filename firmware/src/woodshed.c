@@ -49,6 +49,9 @@ static const ws_groove_t WS_GROOVES[] = {
     {"SHUFFLE", 1, {"X.....X.....", "...X.....X..", 0, "X.xX.xX.xX.x", 0, 0, 0, 0}},
     {"12/8", 1, {"X.....X..x..", "...X.....X..", 0, "Xxxxxxxxxxxx", 0, 0, 0, 0}},
     {"AMBIENT", 0, {"X.......x.......", 0, 0, 0, 0, 0, "............x...", "......x......x.."}},
+    {"PUNK", 0, {"X...x...X...x...", "..X...X...X...X.", 0, "x.x.x.x.x.x.x.x.", 0, 0, 0, 0}},
+    {"POP PUNK", 0, {"X.....x.X.......", "....X.......X...", 0, 0, "x.x.x.x.x.x.x.x.", 0, 0, 0}},
+    {"D-BEAT", 0, {"X.x.....X.x.....", "....X.......X...", 0, "x.x.x.x.x.x.x.x.", 0, 0, 0, 0}},
 };
 #define WS_NG (sizeof WS_GROOVES / sizeof WS_GROOVES[0])
 /* the fills: over the second half of the bar (straight) or its last two beats (trip); the kick of beat 3 stays */
