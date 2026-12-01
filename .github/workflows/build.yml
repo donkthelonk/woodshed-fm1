@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Builds the FM-1 firmware package on GitHub's Linux runners (the JieLi toolchain runs natively there: no Docker, no
 # Mac). Every push to main: the package is attached to the run as "woodshed-firmware". A tag vX.Y.Z: a GitHub release
-# with the package, the app and SHA256SUMS. Actions > Build firmware > Run workflow builds on demand.
+# with the package, the app and SHA256SUMS. Then the GitHub Pages site: the web installer for that package, the editor,
+# WOODSHED in the browser (tools/make_woodshed_site.sh). Actions > Build firmware > Run workflow builds on demand.
 name: Build firmware
 
 on:
@@ -12,6 +13,12 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   firmware:
@@ -67,6 +74,16 @@ jobs:
             build/*.fwsc
             build/release-*/
 
+      - name: The site (installer, editor, firmware, try in the browser)
+        run: |
+          PKG=$(ls build/*.fwsc | head -n 1)
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then VER="${GITHUB_REF_NAME#v}"; else VER="dev-${GITHUB_SHA::7}"; fi
+          tools/make_woodshed_site.sh "$PKG" "$VER" _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
       - name: Release (tags)
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
@@ -74,3 +91,14 @@ jobs:
           prerelease: true
           files: |
             build/release-*/*
+
+  pages:
+    needs: firmware
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}webapp/installer/
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
