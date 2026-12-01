@@ -5,7 +5,8 @@ by Leo Kuroshita (Hügelton Instruments). It gives you drums to play over, a cho
 a trainer (tempo ramp, gap bars, a practice timer, the scale on a fretboard) and a drone for tuning by ear and modal
 practice. The whole Felucca synth is still there: hold **HOME** to get to it, and press **GLO + HOME** to come back.
 
-> Prototype. It runs in the host simulator and the browser build. It has **not been tested on an FM-1 yet**.
+> Beta. Tested on an FM-1 with the newer UC25HQ80 flash. Install it from the
+> [web installer](https://donkthelonk.github.io/woodshed-fm1/).
 
 ## Pages
 

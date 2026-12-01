@@ -6,8 +6,14 @@ WOODSHED is a guitar practice mode for the FM-1, built on [Felucca](https://gith
 Leo Kuroshita (Hügelton Instruments). It turns the $60 pocket synth into a practice partner that sits next to your
 amp: it plays drums, backing chords and a drone for you to play over, and it has tools to tighten your timing.
 
-> **Beta: not tested on FM-1 hardware yet. Install at your own risk.** This is an unofficial modification. Please
-> report problems here, not to the Felucca project. M-VAVE's own updater takes you back to the official firmware.
+## Install
+
+Open the **[web installer](https://donkthelonk.github.io/woodshed-fm1/)** in Chrome or Edge, connect the FM-1 by USB
+and click **Install**. You can also **[try it in your browser](https://donkthelonk.github.io/woodshed-fm1/try/)** first.
+The installer can also take you back to the official firmware, and it saves a full backup first.
+
+> **Beta.** Tested on an FM-1 with the newer UC25HQ80 flash. This is an unofficial modification: please report
+> problems here, not to the Felucca project. Install at your own risk.
 
 ## Features
 
