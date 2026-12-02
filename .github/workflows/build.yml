@@ -94,7 +94,7 @@ jobs:
 
   pages:
     needs: firmware
-    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
+    if: github.ref == 'refs/heads/main'            # (GitHub's github-pages environment takes main only)
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
