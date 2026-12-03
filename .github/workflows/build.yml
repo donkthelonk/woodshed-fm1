@@ -46,10 +46,24 @@ jobs:
         if: steps.tc.outputs.cache-hit != 'true'
         run: tools/get_toolchain.sh
 
-      - name: JieLi AC79 SDK (three files of it go into the package)
+      - name: JieLi AC79 SDK (cached)
+        id: sdk
+        uses: actions/cache@v4
+        with:
+          path: ~/fw-AC79_AIoT_SDK
+          key: jieli-ac79-sdk-v1.2.1-2023-12-13
+
+      - name: Download the JieLi AC79 SDK (three files of it go into the package; Gitee can be flaky, so retries)
+        if: steps.sdk.outputs.cache-hit != 'true'
         run: |
-          git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
-            https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git ~/fw-AC79_AIoT_SDK
+          for try in 1 2 3 4 5; do
+            rm -rf ~/fw-AC79_AIoT_SDK
+            git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+              https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git ~/fw-AC79_AIoT_SDK && exit 0
+            echo "Gitee clone failed (try $try), retrying in $((try * 20)) s"
+            sleep $((try * 20))
+          done
+          exit 1
 
       - name: Build
         run: |
